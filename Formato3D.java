@@ -1,8 +1,8 @@
 public class Formato3D implements Formato {
 
     @Override
-    public double aplicar(double precio) {
-        return precio + 5000;
+    public double recargo() {
+        return 2000;
     }
 
     @Override
