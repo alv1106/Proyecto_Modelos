@@ -1,4 +1,4 @@
-public class TarifaDia implements Tarifa {
+public class TarifaPorDia implements Tarifa {
 
     @Override
     public double aplicar(double precio) {
