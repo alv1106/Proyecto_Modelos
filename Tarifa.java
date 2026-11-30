@@ -1,5 +1,7 @@
+import java.time.LocalDateTime;
+
 public interface Tarifa {
-
-    double aplicar(double precio);
-
+    boolean aplica(String tipoCliente, LocalDateTime inicioFuncion);
+    int aplicar(int subtotal);
+    String nombre();
 }
