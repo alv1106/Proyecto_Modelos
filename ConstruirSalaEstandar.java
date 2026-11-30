@@ -1,7 +1,10 @@
 public class ConstruirSalaEstandar extends ConstruirSala {
-
-    @Override
-    public Sala crearSala(String id, int capacidad) {
+    @Override 
+    protected int capacidadMaxima() { 
+        return 100; 
+    }
+    @Override 
+    protected Sala construirSala(String id, int capacidad) {
         return new SalaEstandar(id, capacidad);
     }
 }

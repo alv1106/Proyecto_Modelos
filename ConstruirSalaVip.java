@@ -1,7 +1,11 @@
-public class ConstruirSalaVip extends ConstruirSala {
 
-    @Override
-    public Sala crearSala(String id, int capacidad) {
+public class ConstruirSalaVip extends ConstruirSala {
+    @Override 
+    protected int capacidadMaxima() { 
+        return 40; 
+    }
+    @Override 
+    protected Sala construirSala(String id, int capacidad) {
         return new SalaVip(id, capacidad);
     }
 }

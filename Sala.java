@@ -18,6 +18,5 @@ public abstract class Sala {
     public int getCapacidad() {
         return capacidad;
     }
-
-
 }
+

@@ -5,7 +5,7 @@ public class App {
         ConstruirSala fabricaEstandar = new ConstruirSalaEstandar();
         Sala sala1 = fabricaEstandar.crearSala("S-01", 80);
         Formato formato2D = new Formato2D();
-        double total1 = formato2D.aplicar(precioBase) + sala1.recargo();
+        double total1 = formato2D.recargo() + sala1.recargo();
 
         System.out.println("Sala: " + sala1.getId()
                 + " | Categoría: " + sala1.categoria()
@@ -16,7 +16,7 @@ public class App {
         ConstruirSala fabricaVip = new ConstruirSalaVip();
         Sala sala2 = fabricaVip.crearSala("V-02", 30);
         Formato formato3D = new Formato3D();
-        double total2 = formato3D.aplicar(precioBase) + sala2.recargo();
+        double total2 = formato3D.recargo() + sala2.recargo();
 
         System.out.println("Sala: " + sala2.getId()
                 + " | Categoría: " + sala2.categoria()

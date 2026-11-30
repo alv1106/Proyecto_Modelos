@@ -5,3 +5,4 @@ public class TarifaSocio implements Tarifa {
         return precio * 0.90;
     }
 }
+
