@@ -1,16 +1,14 @@
+// SalaEstandar.java
 public class SalaEstandar extends Sala {
-
-    public SalaEstandar(String id, int capacidad) {
-        super(id, capacidad);
+    public SalaEstandar(String id, int capacidad) { 
+        super(id, capacidad); 
     }
-
-    @Override
+    @Override 
     public String categoria() {
-        return "ESTANDAR";
+        return "estandar"; 
     }
-
-    @Override
-    public double recargo() {
-        return 8000;
+    @Override 
+    public int recargo() { 
+        return 8000; 
     }
 }
