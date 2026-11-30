@@ -1,7 +1,7 @@
 public class Formato2D implements Formato {
 
     @Override
-    public double recargo() {
+    public int recargo() {
         return 0;
     }
 
