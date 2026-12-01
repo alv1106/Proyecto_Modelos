@@ -70,6 +70,9 @@ public class Taquilla {
     private Combo armarCombos(List<String> nombres) {
         List<Function<Combo, Combo>> decoradores = new ArrayList<>();
         for (String nombre : nombres) {
+            if (nombre == null) {
+                throw new IllegalArgumentException("Combo invalido: null");
+            }
             Function<Combo, Combo> decorador = combos.get(nombre.toLowerCase());
             if (decorador == null) {
                 throw new IllegalArgumentException("Combo no existe: " + nombre);

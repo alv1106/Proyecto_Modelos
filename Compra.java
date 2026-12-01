@@ -114,6 +114,9 @@ public class Compra {
             this.precioBoleta = precioBoleta;
             // Pasa a mayuscula ("a1" -> "A1") y descarta repetidas
             for (String codigo : codigos) {
+                if (codigo == null) {
+                    throw new IllegalArgumentException("Silla invalida: null");
+                }
                 String limpio = codigo.toUpperCase();
                 if (!sillas.contains(limpio)) {
                     sillas.add(limpio);
@@ -130,6 +133,9 @@ public class Compra {
         }
 
         public Builder edadCliente(int edadCliente) {
+            if (edadCliente < 0) {
+                throw new IllegalArgumentException("La edad no puede ser negativa");
+            }
             this.edadCliente = edadCliente;
             return this;
         }
