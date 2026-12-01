@@ -1,10 +1,9 @@
 public class ComboPareja extends ExtraCombo {
 
-    private static final double PRECIO = 28000.0;
+    private static final double valor = 28000;
 
-    protected ComboPareja(Combo combo) {
+    public ComboPareja(Combo combo) {
         super(combo);
-        // TODO Auto-generated constructor stub
     }
 
     @Override
@@ -14,7 +13,6 @@ public class ComboPareja extends ExtraCombo {
 
     @Override
     public double precio() {
-        return combo.precio() + PRECIO;
+        return combo.precio() + valor;
     }
-
 }

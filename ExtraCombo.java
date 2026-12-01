@@ -8,3 +8,4 @@ public abstract class ExtraCombo implements Combo {
         this.combo = combo;
     }
 }
+

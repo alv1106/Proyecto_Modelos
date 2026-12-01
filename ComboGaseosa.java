@@ -1,8 +1,8 @@
 public class ComboGaseosa extends ExtraCombo {
 
-    private static final double PRECIO = 7000.0;
+    private static final double valor = 7000;
 
-    protected ComboGaseosa(Combo combo) {
+    public ComboGaseosa(Combo combo) {
         super(combo);
     }
 
@@ -13,7 +13,6 @@ public class ComboGaseosa extends ExtraCombo {
 
     @Override
     public double precio() {
-        return combo.precio() + PRECIO;
+        return combo.precio() + valor;
     }
-
 }

@@ -1,6 +1,6 @@
 public class ComboCrispetas extends ExtraCombo {
 
-    private static final double PRECIO = 12000.0;
+    private static final double valor = 12000;
 
     public ComboCrispetas(Combo combo) {
         super(combo);
@@ -13,7 +13,6 @@ public class ComboCrispetas extends ExtraCombo {
 
     @Override
     public double precio() {
-        return combo.precio() + PRECIO;
+        return combo.precio() + valor;
     }
-
 }
