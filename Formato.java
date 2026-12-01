@@ -1,6 +1,4 @@
 public interface Formato {
-
-    int recargo();
-
+    double recargo();
     String nombre();
 }

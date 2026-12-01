@@ -8,7 +8,7 @@ public class SalaVip extends Sala {
         return "VIP"; 
     }
     @Override 
-    public int recargo() { 
+    public double recargo() { 
         return 10000; 
     }
 }

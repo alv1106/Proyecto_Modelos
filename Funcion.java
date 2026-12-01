@@ -42,10 +42,9 @@ public class Funcion {
         }
     }
 
-    public int precioUnitario(int precioBase) {
+    public double precioUnitario(double precioBase) {
         return precioBase + sala.recargo() + formato.recargo();
     }
-
     public List<String> disponibles() {
         List<String> libres = new ArrayList<>();
         for (String codigo : sala.codigos()) {

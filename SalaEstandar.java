@@ -8,7 +8,7 @@ public class SalaEstandar extends Sala {
         return "estandar"; 
     }
     @Override 
-    public int recargo() { 
+    public double recargo() { 
         return 8000; 
     }
 }
