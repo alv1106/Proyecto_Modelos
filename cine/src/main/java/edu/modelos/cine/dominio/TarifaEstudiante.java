@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 public class TarifaEstudiante implements Tarifa {
 
     @Override

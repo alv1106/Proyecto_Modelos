@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 public abstract class ExtraCombo implements Combo {
     protected final Combo combo;
 
@@ -9,4 +10,3 @@ public abstract class ExtraCombo implements Combo {
         this.combo = combo;
     }
 }
-

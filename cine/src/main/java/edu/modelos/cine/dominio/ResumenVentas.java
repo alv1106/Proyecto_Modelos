@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 public class ResumenVentas implements ObservadorCompra {
 
     private int compras = 0;
@@ -17,7 +18,15 @@ public class ResumenVentas implements ObservadorCompra {
         }
     }
 
-    public int getCompras() { return compras; }
-    public int getBoletas() { return boletas; }
-    public double getIngresos() { return ingresos; }
+    public int getCompras() {
+        return compras;
+    }
+
+    public int getBoletas() {
+        return boletas;
+    }
+
+    public double getIngresos() {
+        return ingresos;
+    }
 }

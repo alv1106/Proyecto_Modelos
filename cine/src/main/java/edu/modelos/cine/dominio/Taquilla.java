@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -18,8 +19,8 @@ public class Taquilla {
     private final Cartelera cartelera;
     private final DayOfWeek diaDelCine;
     private final Supplier<LocalDateTime> reloj;
-    private final Map<String, Function<Combo, Combo>> combos = new HashMap<>();   // Decorator
-    private final Map<String, Tarifa> tarifas = new HashMap<>();                  // Strateg
+    private final Map<String, Function<Combo, Combo>> combos = new HashMap<>(); // Decorator
+    private final Map<String, Tarifa> tarifas = new HashMap<>(); // Strateg
     private final Tarifa tarifaPorDia = new TarifaPorDia();
 
     public Taquilla(Cartelera cartelera, DayOfWeek diaDelCine, Supplier<LocalDateTime> reloj) {
@@ -37,7 +38,7 @@ public class Taquilla {
     }
 
     public Compra vender(String idCompra, String idFuncion, List<String> sillas,
-                         List<String> nombresCombos, String tipoCliente, Integer edad) {
+            List<String> nombresCombos, String tipoCliente, Integer edad) {
 
         Funcion funcion = cartelera.funcion(idFuncion);
         Tarifa tarifa = elegirTarifa(tipoCliente, funcion);
@@ -50,13 +51,13 @@ public class Taquilla {
         }
         Compra compra = builder.build();
 
-        validar(compra);                      // si falla, lanza y no se reserva nada
-        funcion.ocupar(compra.getSillas());   // solo llega aqui si todo fue valido
+        validar(compra); // si falla, lanza y no se reserva nada
+        funcion.ocupar(compra.getSillas()); // solo llega aqui si todo fue valido
         return compra;
     }
 
     // Elige QUE tarifa usar (el calculo vive en cada clase Tarifa).
-// Elige QUE tarifa usar (el calculo vive en cada clase Tarifa).
+    // Elige QUE tarifa usar (el calculo vive en cada clase Tarifa).
     private Tarifa elegirTarifa(String tipoCliente, Funcion funcion) {
         String tipo = tipoCliente == null ? "general" : tipoCliente.toLowerCase();
         Tarifa tarifa = tarifas.get(tipo);
@@ -68,6 +69,7 @@ public class Taquilla {
         }
         return tarifa;
     }
+
     private Combo armarCombos(List<String> nombres) {
         List<Function<Combo, Combo>> decoradores = new ArrayList<>();
         for (String nombre : nombres) {

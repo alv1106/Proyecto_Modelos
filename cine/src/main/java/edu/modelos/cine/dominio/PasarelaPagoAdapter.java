@@ -1,4 +1,4 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
 // ADAPTER: traduce pesos y boolean al formato de la pasarela externa.
 
 public class PasarelaPagoAdapter implements PasarelaPago {

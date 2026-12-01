@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +11,7 @@ public class Compra {
     private final Tarifa tarifa;
     private final double precioBoleta;
     private final Combo combos;
-    private final Integer edadCliente;   // null si no la informo
+    private final Integer edadCliente; // null si no la informo
     private String estado = "pendiente";
     private boolean pagada = false;
 
@@ -38,8 +39,8 @@ public class Compra {
     }
 
     // Transiciones: pendiente -> confirmada -> utilizada
-    //               pendiente o confirmada -> cancelada
-    //               pagar: solo confirmada, una vez
+    // pendiente o confirmada -> cancelada
+    // pagar: solo confirmada, una vez
     public void confirmar() {
         if (!estado.equals("pendiente")) {
             throw new ReglaNegocioException("No se puede confirmar una compra " + estado);
@@ -75,23 +76,28 @@ public class Compra {
         pagada = true;
     }
 
-    public String getId() { 
-        return id; 
+    public String getId() {
+        return id;
     }
-    public Funcion getFuncion() { 
-        return funcion; 
+
+    public Funcion getFuncion() {
+        return funcion;
     }
-    public List<String> getSillas() { 
-        return List.copyOf(sillas); 
+
+    public List<String> getSillas() {
+        return List.copyOf(sillas);
     }
-    public Integer getEdadCliente() { 
-        return edadCliente; 
+
+    public Integer getEdadCliente() {
+        return edadCliente;
     }
-    public String getEstado() { 
-        return estado; 
+
+    public String getEstado() {
+        return estado;
     }
-    public boolean estaPagada() { 
-        return pagada; 
+
+    public boolean estaPagada() {
+        return pagada;
     }
 
     public static class Builder {
@@ -108,7 +114,7 @@ public class Compra {
         private Integer edadCliente;
 
         public Builder(String id, Funcion funcion, List<String> codigos,
-            Tarifa tarifa, double precioBoleta) {
+                Tarifa tarifa, double precioBoleta) {
             this.id = id;
             this.funcion = funcion;
             this.tarifa = tarifa;

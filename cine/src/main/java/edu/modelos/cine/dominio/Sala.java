@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,13 +28,14 @@ public abstract class Sala {
     }
 
     public abstract String categoria();
+
     public abstract double recargo();
 
-    public String getId() { 
-        return id; 
+    public String getId() {
+        return id;
     }
 
-    public List<String> codigos() { 
+    public List<String> codigos() {
         return List.copyOf(codigos);
     }
 

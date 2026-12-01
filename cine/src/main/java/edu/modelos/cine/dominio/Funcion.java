@@ -1,4 +1,5 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -13,7 +14,7 @@ public class Funcion {
     private final Sala sala;
     private final Formato formato;
     private final LocalDateTime inicio;
-    private final Map<String, Silla> ocupadas = new HashMap<>();   // "A1" -> Silla ocupada
+    private final Map<String, Silla> ocupadas = new HashMap<>(); // "A1" -> Silla ocupada
 
     public Funcion(String id, Pelicula pelicula, Sala sala, Formato formato, LocalDateTime inicio) {
         this.id = id;
@@ -28,7 +29,6 @@ public class Funcion {
         Silla silla = sala.buscarSilla(codigo);
         return !ocupadas.containsKey(silla.codigo());
     }
-
 
     public void ocupar(List<String> codigos) {
         for (String codigo : codigos) {
@@ -46,6 +46,7 @@ public class Funcion {
     public double precioUnitario(double precioBase) {
         return precioBase + sala.recargo() + formato.recargo();
     }
+
     public List<String> disponibles() {
         List<String> libres = new ArrayList<>();
         for (String codigo : sala.codigos()) {
@@ -56,12 +57,11 @@ public class Funcion {
         return libres;
     }
 
-
     public String mostrarSala() {
         String dibujo = "";
         char fila = 'A';
         for (String codigo : sala.codigos()) {
-            if (codigo.charAt(0) != fila) {          // cambio de fila: salto de linea
+            if (codigo.charAt(0) != fila) { // cambio de fila: salto de linea
                 dibujo += "\n";
                 fila = codigo.charAt(0);
             }
@@ -70,9 +70,23 @@ public class Funcion {
         return dibujo + "\n";
     }
 
-    public String getId() { return id; }
-    public Pelicula getPelicula() { return pelicula; }
-    public Sala getSala() { return sala; }
-    public Formato getFormato() { return formato; }
-    public LocalDateTime getInicio() { return inicio; }
+    public String getId() {
+        return id;
+    }
+
+    public Pelicula getPelicula() {
+        return pelicula;
+    }
+
+    public Sala getSala() {
+        return sala;
+    }
+
+    public Formato getFormato() {
+        return formato;
+    }
+
+    public LocalDateTime getInicio() {
+        return inicio;
+    }
 }

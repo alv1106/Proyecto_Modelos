@@ -1,4 +1,4 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

@@ -1,4 +1,4 @@
-package cine.src.main.java.edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
