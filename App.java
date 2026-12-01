@@ -6,68 +6,76 @@ import java.util.List;
 public class App {
 
     public static void main(String[] args) {
+        LocalDateTime ahora = LocalDateTime.of(2026, 12, 1, 15, 0);   // martes
+
+        // Ensamblaje (en Spring lo hara la clase de configuracion)
         Cartelera cartelera = new Cartelera();
+        Taquilla taquilla = new Taquilla(cartelera, DayOfWeek.TUESDAY, () -> ahora);
+        CineAndes cine = new CineAndes(taquilla, new PasarelaPagoAdapter(new PasarelaExterna()));
+        ResumenVentas resumen = new ResumenVentas();
+        cine.suscribir(resumen);
 
-        cartelera.crearSala("estandar", "S1", 40);
+        // Datos de ejemplo
+        cartelera.crearSala("estandar", "S1", 20);
         cartelera.crearSala("vip", "S2", 20);
+        cartelera.agregarPelicula("P1", new Pelicula("Dune", 150, 0));
+        cartelera.agregarPelicula("P2", new Pelicula("Terrifier", 90, 18));
+        cartelera.programarFuncion("F1", "P1", "S1", new Formato2D(), ahora.plusDays(1));
+        cartelera.programarFuncion("F2", "P1", "S2", new Formato3D(), ahora.plusHours(3));
+        cartelera.programarFuncion("F3", "P2", "S1", new Formato2D(), ahora.plusDays(1).plusHours(2));
+        cartelera.programarFuncion("F4", "P1", "S1", new Formato2D(), ahora.plusMinutes(10));
 
-        cartelera.agregarPelicula("P1", new Pelicula("Dune: Parte Dos", 166, 12));
-        cartelera.agregarPelicula("P2", new Pelicula("El Padrino", 175, 17));
+        // Compras exitosas
+        mostrar(cine.crearCompra("F1", List.of("A1", "A2"), List.of("crispetas", "gaseosa"), null, null));
+        mostrar(cine.crearCompra("F1", List.of("a3"), List.of(), "estudiante", 20));
+        mostrar(cine.crearCompra("F2", List.of("B1"), List.of(), "estudiante", null));
 
-        cartelera.programarFuncion("F1", "P1", "S1", new Formato2D(), LocalDateTime.of(2026, 12, 1, 18, 0));
-        cartelera.programarFuncion("F2", "P2", "S2", new Formato3D(), LocalDateTime.of(2026, 12, 2, 20, 30));
+        // Errores
+        intentar(() -> cine.crearCompra("F1", List.of("A1"), List.of(), null, null));
+        intentar(() -> cine.crearCompra("F1", List.of("A4", "A5", "A6", "A7", "A8"), List.of(), null, null));
+        intentar(() -> cine.crearCompra("F4", List.of("A5"), List.of(), null, null));
+        intentar(() -> cine.crearCompra("F3", List.of("A1"), List.of(), null, 15));
+        intentar(() -> cine.crearCompra("F3", List.of("A1"), List.of(), null, null));
+        intentar(() -> cine.crearCompra("F1", List.of("A9"), List.of("pizza"), null, null));
+        intentar(() -> cine.crearCompra("F1", List.of("Z9"), List.of(), null, null));
 
-        // Orden de prioridad: primero promocion por dia, luego perfiles, y al final general.
-        List<Tarifa> tarifas = List.of(
-            new TarifaPorDia(DayOfWeek.WEDNESDAY),
-            new TarifaEstudiante(),
-            new TarifaSocio(),
-            new TarifaGeneral()
-        );
+        System.out.println("---");
+        intentar(() -> cine.pagar("C1"));
+        System.out.println(cine.confirmar("C1").getEstado());
+        intentar(() -> cine.confirmar("C1"));
+        intentar(() -> cine.pagar("C1"));
+        cine.confirmar("C2");
+        System.out.println("pagada: " + cine.pagar("C2").estaPagada());
+        intentar(() -> cine.pagar("C2"));
+        cine.cancelar("C3");
+        System.out.println(cine.compra("C3").getEstado()
+                + ", B1 libre: " + cartelera.funcion("F2").estaLibre("B1"));
+        intentar(() -> cine.confirmar("C3"));
 
-        Funcion f1 = cartelera.funcion("F1");
-        f1.ocupar(List.of("A1", "A2"));
+        System.out.println("Resumen: " + resumen.getCompras() + " compras, "
+                + resumen.getBoletas() + " boletas, $" + String.format("%.0f", resumen.getIngresos()));
 
-        System.out.println("=== FUNCIONES DEL MES ===");
-        for (Funcion f : cartelera.listarFunciones()) {
-            System.out.println(f.getId() + " - " + f.getPelicula().titulo() + " - " + f.getInicio());
-        }
-
-        System.out.println("\n=== SALA F1 ===");
-        System.out.print(f1.mostrarSala());
-
-        List<String> boletasF1 = List.of("B1", "B2", "B3");
-        f1.ocupar(boletasF1);
-        imprimirCobro(f1, boletasF1.size(), "estudiante", tarifas);
-
-        Funcion f2 = cartelera.funcion("F2");
-        List<String> boletasF2 = List.of("A1", "A2");
-        f2.ocupar(boletasF2);
-        imprimirCobro(f2, boletasF2.size(), "general", tarifas);
-        imprimirCobro(f2, boletasF2.size(), "socio", tarifas);
-
-        System.out.println("\n=== FUNCIONES 2026-12-02 ===");
+        System.out.print("Funciones del 2 dic:");
         for (Funcion f : cartelera.listarFunciones(LocalDate.of(2026, 12, 2))) {
-            System.out.println(f.getId() + " - " + f.getPelicula().titulo());
+            System.out.print(" " + f.getId());
         }
+        System.out.print("\nFunciones de hoy:");
+        for (Funcion f : cartelera.listarFunciones(ahora.toLocalDate())) {
+            System.out.print(" " + f.getId());
+        }
+        System.out.println();
     }
 
-    private static void imprimirCobro(Funcion funcion, int cantidad, String tipoCliente, List<Tarifa> tarifas) {
-        int subtotal = funcion.precioUnitario(10000) * cantidad;
-        Tarifa elegida = resolverTarifa(tarifas, tipoCliente, funcion.getInicio());
-        int total = elegida.aplicar(subtotal);
-        System.out.printf(
-            "Funcion %s | Cliente: %s | Tarifa: %s | Subtotal: $%d | Total: $%d%n",
-            funcion.getId(), tipoCliente, elegida.nombre(), subtotal, total
-        );
+    private static void mostrar(Compra compra) {
+        System.out.println(compra.getId() + " " + compra.getEstado() + " total $"
+                + String.format("%.0f", compra.calcularTotal()) + " (" + compra.nombreTarifa() + ")");
     }
 
-    private static Tarifa resolverTarifa(List<Tarifa> tarifas, String tipoCliente, LocalDateTime inicio) {
-        for (Tarifa tarifa : tarifas) {
-            if (tarifa.aplica(tipoCliente, inicio)) {
-                return tarifa;
-            }
+    private static void intentar(Runnable accion) {
+        try {
+            accion.run();
+        } catch (RuntimeException e) {
+            System.out.println("Error: " + e.getMessage());
         }
-        return new TarifaGeneral();
     }
 }

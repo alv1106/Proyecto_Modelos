@@ -33,7 +33,7 @@ public class Taquilla {
         tarifas.put("general", new TarifaGeneral());
         tarifas.put("estudiante", new TarifaEstudiante());
         tarifas.put("socio", new TarifaSocio());
-        tarifas.put("diadelcine", new TarifaDiaDelCine());
+        tarifas.put("diadelcine", new TarifaPorDia());
     }
 
     public Compra vender(String idCompra, String idFuncion, List<String> sillas,
