@@ -1,121 +1,136 @@
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 
 public class Compra {
+
     private final String id;
-    private final String funcion;
+    private final Funcion funcion;
     private final List<String> sillas;
     private final Tarifa tarifa;
-    private final double precioBaseBoleta;
+    private final double precioBoleta;
     private final Combo combos;
-    private final Integer edadCliente;
-    private final String codigoPromocion;
-    private final String notas;
+    private final Integer edadCliente;   // null si no la informo
+    private String estado = "pendiente";
+    private boolean pagada = false;
 
     private Compra(Builder builder) {
         this.id = builder.id;
         this.funcion = builder.funcion;
-        this.sillas = Collections.unmodifiableList(new ArrayList<>(builder.sillas));
+        this.sillas = builder.sillas;
         this.tarifa = builder.tarifa;
-        this.precioBaseBoleta = builder.precioBaseBoleta;
+        this.precioBoleta = builder.precioBoleta;
         this.combos = builder.combos;
         this.edadCliente = builder.edadCliente;
-        this.codigoPromocion = builder.codigoPromocion;
-        this.notas = builder.notas;
     }
 
-    public double subtotalBoletas() {
-        return sillas.size() * precioBaseBoleta;
-    }
-
-    public double totalBoletas() {
-        return tarifa.aplicar(subtotalBoletas());
-    }
-
-    public double totalCombos() {
-        return combos.precio();
-    }
-
+    // El descuento de la tarifa aplica a las boletas; los combos se suman aparte.
     public double calcularTotal() {
-        return totalBoletas() + totalCombos();
+        return tarifa.aplicar(sillas.size() * precioBoleta) + combos.precio();
     }
 
     public String descripcionCombos() {
         return combos.descripcion();
     }
 
-    public String getId() {
-        return id;
+    public String nombreTarifa() {
+        return tarifa.nombre();
     }
 
-    public String getFuncion() {
-        return funcion;
+    // Transiciones: pendiente -> confirmada -> utilizada
+    //               pendiente o confirmada -> cancelada
+    //               pagar: solo confirmada, una vez
+    public void confirmar() {
+        if (!estado.equals("pendiente")) {
+            throw new ReglaNegocioException("No se puede confirmar una compra " + estado);
+        }
+        estado = "confirmada";
     }
 
-    public List<String> getSillas() {
-        return sillas;
+    public void cancelar() {
+        if (!estado.equals("pendiente") && !estado.equals("confirmada")) {
+            throw new ReglaNegocioException("No se puede cancelar una compra " + estado);
+        }
+        funcion.liberar(sillas);
+        estado = "cancelada";
     }
 
-    public Integer getEdadCliente() {
-        return edadCliente;
+    public void usar() {
+        if (!estado.equals("confirmada")) {
+            throw new ReglaNegocioException("No se puede usar una compra " + estado);
+        }
+        estado = "utilizada";
     }
 
-    public String getCodigoPromocion() {
-        return codigoPromocion;
+    public void pagar(PasarelaPago pasarela) {
+        if (!estado.equals("confirmada")) {
+            throw new ReglaNegocioException("No se puede pagar una compra " + estado);
+        }
+        if (pagada) {
+            throw new ReglaNegocioException("La compra ya esta pagada");
+        }
+        if (!pasarela.cobrar(id, calcularTotal())) {
+            throw new ReglaNegocioException("Pago rechazado por la pasarela");
+        }
+        pagada = true;
     }
 
-    public String getNotas() {
-        return notas;
+    public String getId() { 
+        return id; 
+    }
+    public Funcion getFuncion() { 
+        return funcion; 
+    }
+    public List<String> getSillas() { 
+        return List.copyOf(sillas); 
+    }
+    public Integer getEdadCliente() { 
+        return edadCliente; 
+    }
+    public String getEstado() { 
+        return estado; 
+    }
+    public boolean estaPagada() { 
+        return pagada; 
     }
 
     public static class Builder {
-        private final String id;
-        private final String funcion;
-        private final List<String> sillas;
-        private final Tarifa tarifa;
-        private final double precioBaseBoleta;
 
+        // Obligatorios
+        private final String id;
+        private final Funcion funcion;
+        private final List<String> sillas = new ArrayList<>();
+        private final Tarifa tarifa;
+        private final double precioBoleta;
+
+        // Opcionales
         private Combo combos = new ComboBase();
         private Integer edadCliente;
-        private String codigoPromocion;
-        private String notas;
 
-        public Builder(String id, String funcion, List<String> sillas, Tarifa tarifa, double precioBaseBoleta) {
-            this.id = Objects.requireNonNull(id, "El id de la compra es obligatorio");
-            this.funcion = Objects.requireNonNull(funcion, "La funcion es obligatoria");
-            this.sillas = Objects.requireNonNull(sillas, "Las sillas son obligatorias");
-            this.tarifa = Objects.requireNonNull(tarifa, "La tarifa es obligatoria");
+        public Builder(String id, Funcion funcion, List<String> codigos,
+            Tarifa tarifa, double precioBoleta) {
+            this.id = id;
+            this.funcion = funcion;
+            this.tarifa = tarifa;
+            this.precioBoleta = precioBoleta;
+            // Pasa a mayuscula ("a1" -> "A1") y descarta repetidas
+            for (String codigo : codigos) {
+                String limpio = codigo.toUpperCase();
+                if (!sillas.contains(limpio)) {
+                    sillas.add(limpio);
+                }
+            }
             if (sillas.isEmpty()) {
                 throw new IllegalArgumentException("Debes seleccionar al menos una silla");
             }
-            if (precioBaseBoleta < 0) {
-                throw new IllegalArgumentException("El precio base no puede ser negativo");
-            }
-            this.precioBaseBoleta = precioBaseBoleta;
         }
 
         public Builder combos(Combo combos) {
-            this.combos = Objects.requireNonNull(combos, "El combo no puede ser nulo");
+            this.combos = combos;
             return this;
         }
 
         public Builder edadCliente(int edadCliente) {
-            if (edadCliente < 0) {
-                throw new IllegalArgumentException("La edad no puede ser negativa");
-            }
             this.edadCliente = edadCliente;
-            return this;
-        }
-
-        public Builder codigoPromocion(String codigoPromocion) {
-            this.codigoPromocion = codigoPromocion;
-            return this;
-        }
-
-        public Builder notas(String notas) {
-            this.notas = notas;
             return this;
         }
 
