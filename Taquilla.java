@@ -18,7 +18,8 @@ public class Taquilla {
     private final DayOfWeek diaDelCine;
     private final Supplier<LocalDateTime> reloj;
     private final Map<String, Function<Combo, Combo>> combos = new HashMap<>();   // Decorator
-    private final Map<String, Tarifa> tarifas = new HashMap<>();                  // Strategy
+    private final Map<String, Tarifa> tarifas = new HashMap<>();                  // Strateg
+    private final Tarifa tarifaPorDia = new TarifaPorDia();
 
     public Taquilla(Cartelera cartelera, DayOfWeek diaDelCine, Supplier<LocalDateTime> reloj) {
         this.cartelera = cartelera;
@@ -29,11 +30,9 @@ public class Taquilla {
         combos.put("crispetas", ComboCrispetas::new);
         combos.put("gaseosa", ComboGaseosa::new);
         combos.put("pareja", ComboPareja::new);
-
         tarifas.put("general", new TarifaGeneral());
         tarifas.put("estudiante", new TarifaEstudiante());
         tarifas.put("socio", new TarifaSocio());
-        tarifas.put("diadelcine", new TarifaPorDia());
     }
 
     public Compra vender(String idCompra, String idFuncion, List<String> sillas,
@@ -56,18 +55,18 @@ public class Taquilla {
     }
 
     // Elige QUE tarifa usar (el calculo vive en cada clase Tarifa).
+// Elige QUE tarifa usar (el calculo vive en cada clase Tarifa).
     private Tarifa elegirTarifa(String tipoCliente, Funcion funcion) {
-        if (funcion.getInicio().getDayOfWeek() == diaDelCine) {
-            return tarifas.get("diadelcine");
-        }
         String tipo = tipoCliente == null ? "general" : tipoCliente.toLowerCase();
         Tarifa tarifa = tarifas.get(tipo);
         if (tarifa == null) {
             throw new IllegalArgumentException("Tipo de cliente no existe: " + tipoCliente);
         }
+        if (funcion.getInicio().getDayOfWeek() == diaDelCine) {
+            return tarifaPorDia;
+        }
         return tarifa;
     }
-
     private Combo armarCombos(List<String> nombres) {
         List<Function<Combo, Combo>> decoradores = new ArrayList<>();
         for (String nombre : nombres) {
