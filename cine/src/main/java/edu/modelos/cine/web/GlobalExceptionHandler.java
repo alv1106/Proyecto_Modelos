@@ -14,7 +14,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // Una regla de negocio rechazo la accion (silla ocupada, estado invalido, pago rechazado...)
+    // Una regla de negocio rechazo la accion (silla ocupada, estado invalido, pago
+    // rechazado...)
     @ExceptionHandler(ReglaNegocioException.class)
     public ResponseEntity<ErrorResponse> reglaNegocio(ReglaNegocioException e) {
         return responder(HttpStatus.CONFLICT, e.getMessage());
@@ -26,20 +27,20 @@ public class GlobalExceptionHandler {
         return responder(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
-    // Datos invalidos: silla inexistente, combo o tipo de cliente desconocido, edad negativa...
+    // Datos invalidos: silla inexistente, combo o tipo de cliente desconocido, edad
+    // negativa...
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> datosInvalidos(IllegalArgumentException e) {
         return responder(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
     // JSON mal formado o parametro con formato incorrecto (por ejemplo ?dia=hoy)
-    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({ HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class })
     public ResponseEntity<ErrorResponse> peticionInvalida(Exception e) {
         return responder(HttpStatus.BAD_REQUEST, "Peticion mal formada");
     }
 
     private ResponseEntity<ErrorResponse> responder(HttpStatus estado, String mensaje) {
-        return ResponseEntity.status(estado)
-                .body(new ErrorResponse(estado.value(), estado.getReasonPhrase(), mensaje));
+        return ResponseEntity.status(estado).body(new ErrorResponse(mensaje));
     }
 }
