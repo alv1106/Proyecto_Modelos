@@ -1,4 +1,5 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.decorator;
+
 public class ComboBase implements Combo{
 
     @Override

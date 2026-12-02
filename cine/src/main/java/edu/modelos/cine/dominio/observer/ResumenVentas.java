@@ -1,4 +1,6 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.observer;
+
+import edu.modelos.cine.dominio.builder.Compra;
 
 public class ResumenVentas implements ObservadorCompra {
 

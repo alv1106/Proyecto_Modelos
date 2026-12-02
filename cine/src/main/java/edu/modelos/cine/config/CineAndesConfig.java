@@ -2,15 +2,16 @@ package edu.modelos.cine.config;
 
 import edu.modelos.cine.dominio.Cartelera;
 import edu.modelos.cine.dominio.CineAndes;
-import edu.modelos.cine.dominio.Formato2D;
-import edu.modelos.cine.dominio.Formato3D;
-import edu.modelos.cine.dominio.PasarelaExterna;
-import edu.modelos.cine.dominio.PasarelaInterna;
-import edu.modelos.cine.dominio.PasarelaPago;
-import edu.modelos.cine.dominio.PasarelaPagoAdapter;
 import edu.modelos.cine.dominio.Pelicula;
-import edu.modelos.cine.dominio.ResumenVentas;
 import edu.modelos.cine.dominio.Taquilla;
+import edu.modelos.cine.dominio.adapter.PasarelaExterna;
+import edu.modelos.cine.dominio.adapter.PasarelaInterna;
+import edu.modelos.cine.dominio.adapter.PasarelaPago;
+import edu.modelos.cine.dominio.adapter.PasarelaPagoAdapter;
+import edu.modelos.cine.dominio.observer.ResumenVentas;
+import edu.modelos.cine.dominio.strategy.Formato2D;
+import edu.modelos.cine.dominio.strategy.Formato3D;
+
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

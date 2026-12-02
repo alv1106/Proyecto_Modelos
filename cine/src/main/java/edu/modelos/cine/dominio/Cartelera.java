@@ -7,6 +7,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+import edu.modelos.cine.dominio.factorymethod.ConstruirSala;
+import edu.modelos.cine.dominio.factorymethod.ConstruirSalaEstandar;
+import edu.modelos.cine.dominio.factorymethod.ConstruirSalaVip;
+import edu.modelos.cine.dominio.factorymethod.Sala;
+import edu.modelos.cine.dominio.strategy.Formato;
+
 // Catalogo: salas, peliculas y funciones. Solo guarda y busca.
 public class Cartelera {
 

@@ -6,6 +6,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import edu.modelos.cine.dominio.factorymethod.Sala;
+import edu.modelos.cine.dominio.factorymethod.Silla;
+import edu.modelos.cine.dominio.strategy.Formato;
+
 // Una proyeccion: pelicula + sala + formato + hora, con las sillas ocupadas
 public class Funcion {
 

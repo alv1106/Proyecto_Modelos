@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+import edu.modelos.cine.dominio.adapter.PasarelaPago;
+import edu.modelos.cine.dominio.builder.Compra;
+import edu.modelos.cine.dominio.observer.ObservadorCompra;
+
 public class CineAndes {
 
     private final Taquilla taquilla;

@@ -1,7 +1,8 @@
 package edu.modelos.cine.web.dto;
 
-import edu.modelos.cine.dominio.Compra;
 import java.util.List;
+
+import edu.modelos.cine.dominio.builder.Compra;
 
 public record CompraResponse(
         String id,

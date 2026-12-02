@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.factorymethod;
 // SalaVip.java
 
 public class SalaVip extends Sala {

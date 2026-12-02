@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.strategy;
 
 public class Formato3D implements Formato {
 

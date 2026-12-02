@@ -2,8 +2,8 @@ package edu.modelos.cine.web;
 
 import edu.modelos.cine.dominio.Cartelera;
 import edu.modelos.cine.dominio.CineAndes;
-import edu.modelos.cine.dominio.Compra;
-import edu.modelos.cine.dominio.ResumenVentas;
+import edu.modelos.cine.dominio.builder.Compra;
+import edu.modelos.cine.dominio.observer.ResumenVentas;
 import edu.modelos.cine.web.dto.CompraResponse;
 import edu.modelos.cine.web.dto.CrearCompraRequest;
 import edu.modelos.cine.web.dto.FuncionResponse;

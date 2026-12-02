@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.factorymethod;
 
 public record Silla(char fila, int numero) {
     public String codigo() {

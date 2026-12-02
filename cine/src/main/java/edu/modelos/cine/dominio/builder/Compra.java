@@ -1,7 +1,14 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.builder;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import edu.modelos.cine.dominio.Funcion;
+import edu.modelos.cine.dominio.ReglaNegocioException;
+import edu.modelos.cine.dominio.adapter.PasarelaPago;
+import edu.modelos.cine.dominio.decorator.Combo;
+import edu.modelos.cine.dominio.decorator.ComboBase;
+import edu.modelos.cine.dominio.strategy.Tarifa;
 
 public class Compra {
 

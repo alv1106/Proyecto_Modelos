@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.adapter;
 
 // Sistema de un tercero (simulado). No se modifica. Habla en centavos y con texto.
 public class PasarelaExterna {

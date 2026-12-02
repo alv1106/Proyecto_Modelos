@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.factorymethod;
 
 import java.util.ArrayList;
 import java.util.HashMap;

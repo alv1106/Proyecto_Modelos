@@ -9,6 +9,18 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import edu.modelos.cine.dominio.builder.Compra;
+import edu.modelos.cine.dominio.decorator.Combo;
+import edu.modelos.cine.dominio.decorator.ComboBase;
+import edu.modelos.cine.dominio.decorator.ComboCrispetas;
+import edu.modelos.cine.dominio.decorator.ComboGaseosa;
+import edu.modelos.cine.dominio.decorator.ComboPareja;
+import edu.modelos.cine.dominio.strategy.Tarifa;
+import edu.modelos.cine.dominio.strategy.TarifaEstudiante;
+import edu.modelos.cine.dominio.strategy.TarifaGeneral;
+import edu.modelos.cine.dominio.strategy.TarifaPorDia;
+import edu.modelos.cine.dominio.strategy.TarifaSocio;
+
 public class Taquilla {
 
     // Reglas de negocio (documentar en el README)

@@ -1,4 +1,4 @@
-package edu.modelos.cine.dominio;
+package edu.modelos.cine.dominio.adapter;
 // ADAPTER: traduce pesos y boolean al formato de la pasarela externa.
 
 public class PasarelaPagoAdapter implements PasarelaPago {
