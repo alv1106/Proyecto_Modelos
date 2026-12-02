@@ -12,6 +12,11 @@ public class SalaEstandar extends Sala {
     }
 
     @Override
+    public String tipoSilla() {
+        return "regular";
+    }
+
+    @Override
     public double recargo() {
         return 8000;
     }

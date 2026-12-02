@@ -24,7 +24,7 @@ import edu.modelos.cine.dominio.strategy.TarifaSocio;
 public class Taquilla {
 
     // Reglas de negocio (documentar en el README)
-    private static final double precioBase = 12000;
+    private static final double precioBase = 2000;
     private static final int maxBoletas = 4;
     private static final int minutosCierre = 15;
 

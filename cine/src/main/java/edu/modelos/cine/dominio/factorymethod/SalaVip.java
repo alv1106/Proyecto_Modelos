@@ -10,6 +10,10 @@ public class SalaVip extends Sala {
     public String categoria() {
         return "VIP";
     }
+    @Override
+    public String tipoSilla() {
+        return "reclinable";
+    }
 
     @Override
     public double recargo() {

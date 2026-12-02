@@ -29,6 +29,8 @@ public abstract class Sala {
 
     public abstract String categoria();
 
+    public abstract String tipoSilla();
+
     public abstract double recargo();
 
     public String getId() {
