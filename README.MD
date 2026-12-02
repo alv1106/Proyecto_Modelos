@@ -749,71 +749,21 @@ classDiagram
 
 ```mermaid
 flowchart LR
-    CLIENTE["Cliente HTTP<br/>Postman / curl / navegador"]
-
-    subgraph APP["Aplicación CineAndes - Spring Boot"]
-
-        WEB["Componente Web<br/>CineAndesController<br/>DTO<br/>GlobalExceptionHandler"]
-
-        CONFIG["Componente Configuración<br/>CineAndesConfig<br/>Creación de beans<br/>Datos de ejemplo"]
-
-        DOM["Componente Dominio<br/>CineAndes<br/>Taquilla<br/>Cartelera<br/>Compra<br/>Funcion<br/>Patrones de diseño"]
-
-        OBS["Componente de Observación<br/>ObservadorCompra<br/>ResumenVentas"]
-
-        ADAPTER["Componente Adaptador de Pago<br/>PasarelaPago<br/>PasarelaPagoAdapter<br/>PasarelaInterna"]
-    end
-
+    CLIENTE["Cliente HTTP<br/>(curl, Postman,<br/>navegador)"]
     PROPS[("application.properties")]
 
-    EXTERNA["PasarelaExterna<br/>Sistema de terceros simulado"]
+    subgraph APP["Aplicación Spring Boot"]
+        WEB["Componente web<br/>CineAndesController,<br/>GlobalExceptionHandler<br/>y DTO"]
+        CONFIG["Componente de<br/>configuración<br/>CineAndesConfig"]
+    end
 
-    CLIENTE -->|"HTTP + JSON<br/>API REST"| WEB
+    DOM["Componente de<br/>dominio<br/>CineAndes y los<br/>5 patrones<br/>(sin Spring)"]
+    EXT["PasarelaExterna<br/>(sistema tercero)"]
 
-    WEB -->|"Solicita operaciones<br/>y consulta información"| DOM
+    CLIENTE -->|"HTTP + JSON<br/>(interfaz ofrecida: API<br/>REST)"| WEB
+    PROPS -.->|"cine.dia-especial<br/>cine.pasarela<br/>cine.fecha-hora"| CONFIG
+    WEB -->|"usa: CineAndes.crearCompra()"| DOM
+    CONFIG -.->|"crea y conecta los objetos"| DOM
+    DOM -->|"adapta: PasarelaPago"| EXT
 
-    WEB -->|"Consulta resumen"| OBS
 
-    CONFIG -.->|"Construye y conecta beans"| DOM
-    CONFIG -.->|"Registra el observador"| OBS
-    CONFIG -.->|"Selecciona la implementación"| ADAPTER
-    PROPS -.->|"Parámetros configurables"| CONFIG
-
-    DOM -->|"Notifica eventos"| OBS
-
-    DOM -->|"Utiliza interfaz<br/>PasarelaPago"| ADAPTER
-
-    ADAPTER -->|"Adapta la solicitud<br/>de cobro"| EXTERNA
-
-# 14. Aspectos técnicos y mejoras identificadas
-
-El diseño actual cumple una separación clara de responsabilidades y utiliza los patrones seleccionados de manera colaborativa. Sin embargo, existen aspectos que deben considerarse para una implementación más robusta.
-
-| Aspecto | Situación actual | Mejora posible |
-|---|---|---|
-| Manejo de dinero | Se utiliza `double`. | Utilizar `BigDecimal` para evitar errores de precisión. |
-| Concurrencia | La disponibilidad se consulta y después se reservan las sillas. | Hacer atómica la validación y reserva para evitar ventas simultáneas de una misma silla. |
-| Identificador de compra | Se utiliza un contador entero en `CineAndes`. | Proteger la generación ante solicitudes concurrentes. |
-| Eventos | Los eventos se representan mediante cadenas de texto. | Utilizar un `enum` para evitar errores de escritura. |
-| Estados | Se utilizan cadenas de texto. | Utilizar un `enum` para representar los estados permitidos. |
-| Cancelación | Se permite cancelar una compra pendiente o confirmada. | Definir explícitamente la política de cancelación y devolución cuando existe un pago aprobado. |
-| Uso de boletas | Se permite utilizar una compra confirmada. | Si el negocio exige pago previo al ingreso, verificar también que la compra esté pagada. |
-| Registro en mapas | Las inserciones pueden reemplazar elementos con el mismo identificador. | Validar identificadores duplicados antes de registrar elementos. |
-| Normalización | Se utiliza `toLowerCase()` y `toUpperCase()`. | Usar `Locale.ROOT` para normalización independiente de la configuración regional. |
-| Validaciones | Se concentran en `Taquilla`. | Separarlas si el número de reglas o la complejidad de los flujos aumenta. |
-
-Estas mejoras no implican que sea necesario introducir más patrones. Representan oportunidades de robustecimiento técnico que pueden evaluarse según las necesidades del sistema.
-
----
-
-# 15. Conclusión
-
-El dominio de CineAndes se diseñó mediante la separación de responsabilidades y la aplicación de siete patrones de diseño que resuelven problemas concretos del proceso de venta de boletas.
-
-Los patrones creacionales permiten controlar la construcción de compras y salas; los estructurales facilitan la composición de combos, la adaptación de sistemas externos y la simplificación del acceso al dominio; y los patrones de comportamiento permiten intercambiar algoritmos de tarifas y comunicar los cambios de las compras.
-
-Una decisión importante fue separar el tipo de sala del formato de proyección, debido a que representan características independientes del negocio. Esta separación permite combinar diferentes espacios físicos con diferentes tecnologías de proyección sin generar clases para cada combinación.
-
-Asimismo, se evitó implementar patrones adicionales únicamente para aumentar su cantidad. State y Chain of Responsibility, por ejemplo, podrían ser útiles si las reglas y transiciones aumentaran de complejidad, pero no se consideraron necesarios para el alcance actual.
-
-En conclusión, el objetivo del diseño no es acumular patrones, sino utilizarlos como soluciones a problemas reales del dominio, manteniendo un sistema comprensible, extensible y con responsabilidades bien delimitadas.
