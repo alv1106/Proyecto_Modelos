@@ -506,7 +506,7 @@ Los códigos HTTP se determinan según el tipo de excepción:
 - `ReglaNegocioException`: 409 Conflict.
 
 
-# 7. Diagrama de clases del dominio
+## 7. Diagrama de clases del dominio
 
 El siguiente diagrama representa las principales relaciones entre las clases y las estructuras utilizadas para implementar los patrones.
 
